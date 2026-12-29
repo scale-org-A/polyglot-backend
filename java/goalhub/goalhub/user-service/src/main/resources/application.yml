@@ -1,0 +1,43 @@
+server:
+  # user-service 服务端口。
+  port: 9001
+spring:
+  application:
+    # 注册到 Nacos 的服务名。
+    name: user-service
+  cloud:
+    nacos:
+      discovery:
+        # Nacos 服务发现地址。
+        server-addr: 127.0.0.1:8848
+  data:
+    redis:
+      host: localhost
+      port: 6379
+    mongodb:
+      uri: mongodb://root:root123456@localhost:27017/goalhub_logs?authSource=admin
+  datasource:
+    # 用户服务数据库连接。
+    url: jdbc:mysql://127.0.0.1:3306/goalhub_user?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Bangkok
+    username: goalhub
+    password: goalhub123456
+    driver-class-name: com.mysql.cj.jdbc.Driver
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: langyue555@gmail.com
+    password: pwfgewpqvhienrpl
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+springdoc:
+  swagger-ui:
+    # Swagger UI 访问路径。
+    path: /swagger-ui.html
+  api-docs:
+    # OpenAPI 文档路径。
+    path: /v3/api-docs

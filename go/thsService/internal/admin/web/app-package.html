@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>THS | App安装包管理</title>
+  <link rel="stylesheet" href="css/vendor.css"><link rel="stylesheet" href="css/adminlte.css">
+  <style>html,body,.app-wrapper{min-height:100vh}body{visibility:hidden}.apk-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem}.apk-card{margin-bottom:0;min-width:0}.apk-meta{font-size:.875rem;line-height:1.8}.apk-upload{display:flex;gap:.5rem}.apk-upload input{min-width:0}.apk-passcode{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:.5rem}@media(max-width:1199px){.apk-passcode{grid-template-columns:repeat(2,minmax(0,1fr))}.apk-passcode button{grid-column:1/-1;justify-self:end}}@media(max-width:767px){.apk-grid{grid-template-columns:1fr}.apk-upload{flex-wrap:wrap}.apk-upload input{width:100%}} </style>
+</head>
+<body class="layout-fixed sidebar-expand-lg sidebar-open bg-body-tertiary">
+  <div class="app-wrapper">
+    <nav class="app-header navbar navbar-expand bg-body"><div class="container-fluid">
+      <ul class="navbar-nav"><li class="nav-item"><a class="nav-link" data-lte-toggle="sidebar" href="#" role="button" aria-label="展开菜单"><i class="bi bi-list"></i></a></li></ul>
+      <ul class="navbar-nav ms-auto"><li class="nav-item dropdown user-menu">
+        <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown"><img src="assets/img/default-avatar.jpg" class="user-image rounded-circle shadow" alt="管理员头像"><span id="admin-name" class="d-none d-md-inline">管理员</span></a>
+        <ul class="dropdown-menu dropdown-menu-lg dropdown-menu-end">
+          <li class="user-header text-bg-primary"><img src="assets/img/default-avatar.jpg" class="rounded-circle shadow" alt="管理员头像"><p id="user-title">管理员</p></li>
+          <li class="user-footer"><button id="logout" class="btn btn-default btn-flat float-end">退出登录</button></li>
+        </ul>
+      </li></ul>
+    </div></nav>
+    <aside class="app-sidebar bg-body-secondary shadow" data-bs-theme="dark">
+      <div class="sidebar-brand"><a href="index.html" class="brand-link"><span class="brand-text fw-light"><b>THS</b> 管理后台</span></a></div>
+      <div class="sidebar-wrapper"><nav class="mt-2"><ul class="nav nav-pills nav-sidebar flex-column sidebar-menu">
+        <li class="nav-item"><a href="index.html" class="nav-link"><i class="nav-icon bi bi-speedometer"></i><p>首页</p></a></li>
+        <li class="nav-item"><a href="holdings.html" class="nav-link"><i class="nav-icon bi bi-wallet2"></i><p>持仓管理</p></a></li>
+        <li class="nav-item"><a href="members.html" class="nav-link"><i class="nav-icon bi bi-people"></i><p>会员管理</p></a></li>
+<li class="nav-item"><a href="deleted-members.html" class="nav-link"><i class="nav-icon bi bi-person-check"></i><p>已删除会员</p></a></li>
+<li class="nav-item"><a href="app-package.html" class="nav-link active"><i class="nav-icon bi bi-phone"></i><p>App安装包管理</p></a></li>
+<li class="nav-item"><a href="pdf-assets.html" class="nav-link"><i class="nav-icon bi bi-images"></i><p>PDF素材管理</p></a></li>
+<li class="nav-item"><a href="pdf-reports.html" class="nav-link"><i class="nav-icon bi bi-file-earmark-pdf"></i><p>PDF生成</p></a></li>
+        <li class="nav-item"><a href="electricity.html" class="nav-link"><i class="nav-icon bi bi-lightning-charge"></i><p>模拟用电资料</p></a></li>
+        <li class="nav-item"><a href="bills.html" class="nav-link"><i class="nav-icon bi bi-receipt"></i><p>模拟电费账单</p></a></li>
+        <li class="nav-item"><a href="tax-profile.html" class="nav-link"><i class="nav-icon bi bi-file-earmark-text"></i><p>所得税资料</p></a></li>
+        <li class="nav-item"><a href="employment.html" class="nav-link"><i class="nav-icon bi bi-building"></i><p>任职受雇单位</p></a></li>
+<li class="nav-item"><a href="#" class="nav-link" data-lte-toggle="treeview" role="button"><i class="nav-icon bi bi-file-earmark-spreadsheet"></i><p>所得税业务<i class="nav-arrow bi bi-chevron-right"></i></p></a><ul class="nav nav-treeview">
+<li class="nav-item"><a href="tax-business.html?kind=monthly" class="nav-link" data-business-page="tax-business" data-business-kind="monthly"><i class="nav-icon bi bi-circle"></i><p>年度收入纳税明细</p></a></li>
+<li class="nav-item"><a href="tax-business.html?kind=applications" class="nav-link" data-business-page="tax-business" data-business-kind="applications"><i class="nav-icon bi bi-circle"></i><p>年度汇算申报</p></a></li>
+<li class="nav-item"><a href="tax-business.html?kind=openrecords" class="nav-link" data-business-page="tax-business" data-business-kind="openrecords"><i class="nav-icon bi bi-circle"></i><p>纳税记录开具记录</p></a></li>
+<li class="nav-item"><a href="tax-business.html?kind=messages" class="nav-link" data-business-page="tax-business" data-business-kind="messages"><i class="nav-icon bi bi-circle"></i><p>税务消息</p></a></li>
+</ul></li>
+<li class="nav-item"><a href="#" class="nav-link" data-lte-toggle="treeview" role="button"><i class="nav-icon bi bi-grid"></i><p>南网业务<i class="nav-arrow bi bi-chevron-right"></i></p></a><ul class="nav nav-treeview">
+<li class="nav-item"><a href="nanwang.html?kind=news" class="nav-link" data-business-page="nanwang" data-business-kind="news"><i class="nav-icon bi bi-circle"></i><p>资讯管理</p></a></li>
+<li class="nav-item"><a href="nanwang.html?kind=recommended" class="nav-link" data-business-page="nanwang" data-business-kind="recommended"><i class="nav-icon bi bi-circle"></i><p>推荐户号</p></a></li>
+<li class="nav-item"><a href="nanwang.html?kind=bound" class="nav-link" data-business-page="nanwang" data-business-kind="bound"><i class="nav-icon bi bi-circle"></i><p>已绑定户号</p></a></li>
+<li class="nav-item"><a href="nanwang.html?kind=arrears" class="nav-link" data-business-page="nanwang" data-business-kind="arrears"><i class="nav-icon bi bi-circle"></i><p>欠费户号</p></a></li>
+<li class="nav-item"><a href="nanwang.html?kind=points" class="nav-link" data-business-page="nanwang" data-business-kind="points"><i class="nav-icon bi bi-circle"></i><p>计量点</p></a></li>
+<li class="nav-item"><a href="nanwang.html?kind=halls" class="nav-link" data-business-page="nanwang" data-business-kind="halls"><i class="nav-icon bi bi-circle"></i><p>营业厅</p></a></li>
+<li class="nav-item"><a href="nanwang.html?kind=messages" class="nav-link" data-business-page="nanwang" data-business-kind="messages"><i class="nav-icon bi bi-circle"></i><p>未读消息</p></a></li>
+<li class="nav-item"><a href="nanwang.html?kind=charging" class="nav-link" data-business-page="nanwang" data-business-kind="charging"><i class="nav-icon bi bi-circle"></i><p>充电桩状态</p></a></li>
+</ul></li>
+      <li class="nav-item"><a href="#" class="nav-link" data-lte-toggle="treeview" role="button"><i class="nav-icon bi bi-credit-card"></i><p>支付宝模拟业务<i class="nav-arrow bi bi-chevron-right"></i></p></a><ul class="nav nav-treeview">
+<li class="nav-item"><a href="alipay.html?kind=profile" class="nav-link" data-business-page="alipay" data-business-kind="profile"><i class="nav-icon bi bi-circle"></i><p>我的与账户</p></a></li>
+<li class="nav-item"><a href="alipay.html?kind=insurance" class="nav-link" data-business-page="alipay" data-business-kind="insurance"><i class="nav-icon bi bi-circle"></i><p>参保查询</p></a></li>
+<li class="nav-item"><a href="alipay.html?kind=records" class="nav-link" data-business-page="alipay" data-business-kind="records"><i class="nav-icon bi bi-circle"></i><p>社保缴费记录</p></a></li>
+<li class="nav-item"><a href="alipay.html?kind=accounts" class="nav-link" data-business-page="alipay" data-business-kind="accounts"><i class="nav-icon bi bi-circle"></i><p>生活缴费户号</p></a></li>
+<li class="nav-item"><a href="alipay.html?kind=electric" class="nav-link" data-business-page="alipay" data-business-kind="electric"><i class="nav-icon bi bi-circle"></i><p>电费</p></a></li>
+<li class="nav-item"><a href="alipay.html?kind=water" class="nav-link" data-business-page="alipay" data-business-kind="water"><i class="nav-icon bi bi-circle"></i><p>水费账单</p></a></li>
+</ul></li>
+<li class="nav-item"><a href="data-backup.html" class="nav-link"><i class="nav-icon bi bi-database-down"></i><p>数据备份</p></a></li>
+</ul></nav></div>
+    </aside>
+    <main class="app-main"><div class="app-content-header"><div class="container-fluid"><h3>App安装包管理</h3><p class="text-body-secondary">上传APK、维护下载口令，发布编号由系统自动生成</p></div></div><div class="app-content"><div class="container-fluid"><div id="page-message" class="alert d-none" role="alert"></div>
+<div class="d-flex flex-wrap justify-content-between gap-2 mb-3"><span class="text-body-secondary">每个APK小于100MB；口令5—64个字符，支持中文。</span><a id="download-link" target="_blank" rel="noopener">打开下载页面</a></div><div class="apk-grid"><section class="card apk-card" aria-labelledby="nanwang-title"><div class="card-header"><h4 class="card-title mb-0" id="nanwang-title">南网</h4></div><div class="card-body">
+<div id="nanwang-page-message" class="alert d-none" role="status"></div>
+<div class="apk-meta text-body-secondary mb-3"><div>发布编号：<span id="nanwang-current-version">加载中…</span></div><div><span id="nanwang-current-size">—</span> · <span id="nanwang-current-time">—</span></div></div>
+<form id="nanwang-upload-form"><label for="nanwang-apk-file" class="form-label">南网 APK文件</label><div class="apk-upload"><input id="nanwang-apk-file" class="form-control" type="file" accept=".apk" required disabled><button class="btn btn-primary text-nowrap" type="submit" disabled>上传 / 替换</button></div><p id="nanwang-upload-progress" class="small mt-2 mb-0" role="status"></p></form>
+<div class="border-top mt-3 pt-3"><div class="d-flex justify-content-between gap-2 mb-2"><span>下载口令</span><small id="nanwang-passcode-state" class="text-body-secondary"></small></div>
+<form id="nanwang-passcode-form" class="apk-passcode"><input id="nanwang-new-passcode" class="form-control" aria-label="南网新口令" placeholder="新口令（至少5个字符）" type="password" required minlength="5" maxlength="64" autocomplete="new-password" disabled><input id="nanwang-confirm-passcode" class="form-control" aria-label="南网确认口令" placeholder="确认口令" type="password" required minlength="5" maxlength="64" autocomplete="new-password" disabled><button class="btn btn-outline-primary text-nowrap" type="submit" disabled>保存口令</button></form></div>
+<details class="small text-body-secondary mt-3"><summary>文件校验信息</summary><div id="nanwang-current-hash" class="text-break mt-1">—</div></details>
+</div></section>
+<section class="card apk-card" aria-labelledby="alipay-title"><div class="card-header"><h4 class="card-title mb-0" id="alipay-title">支付宝</h4></div><div class="card-body">
+<div id="alipay-page-message" class="alert d-none" role="status"></div>
+<div class="apk-meta text-body-secondary mb-3"><div>发布编号：<span id="alipay-current-version">加载中…</span></div><div><span id="alipay-current-size">—</span> · <span id="alipay-current-time">—</span></div></div>
+<form id="alipay-upload-form"><label for="alipay-apk-file" class="form-label">支付宝 APK文件</label><div class="apk-upload"><input id="alipay-apk-file" class="form-control" type="file" accept=".apk" required disabled><button class="btn btn-primary text-nowrap" type="submit" disabled>上传 / 替换</button></div><p id="alipay-upload-progress" class="small mt-2 mb-0" role="status"></p></form>
+<div class="border-top mt-3 pt-3"><div class="d-flex justify-content-between gap-2 mb-2"><span>下载口令</span><small id="alipay-passcode-state" class="text-body-secondary"></small></div>
+<form id="alipay-passcode-form" class="apk-passcode"><input id="alipay-new-passcode" class="form-control" aria-label="支付宝新口令" placeholder="新口令（至少5个字符）" type="password" required minlength="5" maxlength="64" autocomplete="new-password" disabled><input id="alipay-confirm-passcode" class="form-control" aria-label="支付宝确认口令" placeholder="确认口令" type="password" required minlength="5" maxlength="64" autocomplete="new-password" disabled><button class="btn btn-outline-primary text-nowrap" type="submit" disabled>保存口令</button></form></div>
+<details class="small text-body-secondary mt-3"><summary>文件校验信息</summary><div id="alipay-current-hash" class="text-break mt-1">—</div></details>
+</div></section>
+<section class="card apk-card" aria-labelledby="tax-title"><div class="card-header"><h4 class="card-title mb-0" id="tax-title">个税</h4></div><div class="card-body">
+<div id="tax-page-message" class="alert d-none" role="status"></div>
+<div class="apk-meta text-body-secondary mb-3"><div>发布编号：<span id="tax-current-version">加载中…</span></div><div><span id="tax-current-size">—</span> · <span id="tax-current-time">—</span></div></div>
+<form id="tax-upload-form"><label for="tax-apk-file" class="form-label">个税 APK文件</label><div class="apk-upload"><input id="tax-apk-file" class="form-control" type="file" accept=".apk" required disabled><button class="btn btn-primary text-nowrap" type="submit" disabled>上传 / 替换</button></div><p id="tax-upload-progress" class="small mt-2 mb-0" role="status"></p></form>
+<div class="border-top mt-3 pt-3"><div class="d-flex justify-content-between gap-2 mb-2"><span>下载口令</span><small id="tax-passcode-state" class="text-body-secondary"></small></div>
+<form id="tax-passcode-form" class="apk-passcode"><input id="tax-new-passcode" class="form-control" aria-label="个税新口令" placeholder="新口令（至少5个字符）" type="password" required minlength="5" maxlength="64" autocomplete="new-password" disabled><input id="tax-confirm-passcode" class="form-control" aria-label="个税确认口令" placeholder="确认口令" type="password" required minlength="5" maxlength="64" autocomplete="new-password" disabled><button class="btn btn-outline-primary text-nowrap" type="submit" disabled>保存口令</button></form></div>
+<details class="small text-body-secondary mt-3"><summary>文件校验信息</summary><div id="tax-current-hash" class="text-break mt-1">—</div></details>
+</div></section>
+<section class="card apk-card" aria-labelledby="ths-title"><div class="card-header"><h4 class="card-title mb-0" id="ths-title">同花顺</h4></div><div class="card-body">
+<div id="ths-page-message" class="alert d-none" role="status"></div>
+<div class="apk-meta text-body-secondary mb-3"><div>发布编号：<span id="ths-current-version">加载中…</span></div><div><span id="ths-current-size">—</span> · <span id="ths-current-time">—</span></div></div>
+<form id="ths-upload-form"><label for="ths-apk-file" class="form-label">同花顺 APK文件</label><div class="apk-upload"><input id="ths-apk-file" class="form-control" type="file" accept=".apk" required disabled><button class="btn btn-primary text-nowrap" type="submit" disabled>上传 / 替换</button></div><p id="ths-upload-progress" class="small mt-2 mb-0" role="status"></p></form>
+<div class="border-top mt-3 pt-3"><div class="d-flex justify-content-between gap-2 mb-2"><span>下载口令</span><small id="ths-passcode-state" class="text-body-secondary"></small></div>
+<form id="ths-passcode-form" class="apk-passcode"><input id="ths-new-passcode" class="form-control" aria-label="同花顺新口令" placeholder="新口令（至少5个字符）" type="password" required minlength="5" maxlength="64" autocomplete="new-password" disabled><input id="ths-confirm-passcode" class="form-control" aria-label="同花顺确认口令" placeholder="确认口令" type="password" required minlength="5" maxlength="64" autocomplete="new-password" disabled><button class="btn btn-outline-primary text-nowrap" type="submit" disabled>保存口令</button></form></div>
+<details class="small text-body-secondary mt-3"><summary>文件校验信息</summary><div id="ths-current-hash" class="text-break mt-1">—</div></details>
+</div></section></div>
+</div></div></main>
+  </div>
+  <script src="js/vendor.js"></script><script src="js/adminlte.js"></script><script src="js/app-package.js"></script>
+</body></html>
